@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CENTRITECH Games</title>
+<meta name="claude:search" content="CENTRITECH Games is a lobby of three crash-style arcade games: Monkey Jump, Swords Master and Dragon Fly. Pick a card to play in the browser. Demo credits only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0a0f1a;--card:#121a2b;--ink:#eef4ff;--mut:#8fa0c0;--acc:#2ec4b6;--gold:#ffc83d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f1a}}
+:root[data-theme="dark"]{--bg:#0a0f1a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font:900 30px Impact,'Arial Black',sans-serif;letter-spacing:2px;margin:6px 0 2px;color:var(--acc)}
+.sub{color:var(--mut);margin:0 0 16px}.grid{display:grid;gap:14px}
+.card{background:var(--card);border:2px solid #22304d;border-radius:18px;overflow:hidden;cursor:pointer}
+.ban{height:120px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.b1{background:linear-gradient(135deg,#2e7d32,#a8c66c)}.b2{background:linear-gradient(135deg,#b3261e,#f08a1c)}.b3{background:linear-gradient(135deg,#1c3f9e,#6a2c91)}
+.in{padding:12px 14px 14px}.in h2{margin:0 0 4px;font-size:20px}.in p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.tags span{display:inline-block;background:#0a0f1a;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0;color:var(--gold)}
+.play{width:100%;border:0;border-radius:12px;padding:12px;font:900 18px Impact,'Arial Black',sans-serif;letter-spacing:1px;background:var(--acc);color:#04201d;cursor:pointer}
+.foot{color:var(--mut);font-size:12px;margin-top:16px;text-align:center}
+#ov{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:9;padding-top:env(safe-area-inset-top,0px)}
+#ov.on{display:flex}#bar{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#0d1424;border-bottom:2px solid #22304d}
+#bar button{border:0;border-radius:10px;padding:8px 12px;font-weight:800;background:var(--acc);color:#04201d;cursor:pointer}#ttl{font-weight:800}
+#fr{flex:1;width:100%;border:0;background:#000}
+</style></head><body>
+<div class="wrap"><h1>CENTRITECH GAMES</h1><p class="sub">Crash-style arcade games. Pick one to play.</p>
+<div class="grid">
+<div class="card" data-g="monkey"><div class="ban b1">🐒</div><div class="in"><h2>Monkey Jump</h2><p>A monkey hops across floating logs in a jungle river while the multiplier climbs. Cash out before he misses a log and splashes into the water.</p><div class="tags"><span>RTP 97%</span><span>Multi-currency</span><span>Auto cash-out</span></div><button class="play">PLAY</button></div></div>
+<div class="card" data-g="swords"><div class="ban b2">⚔️</div><div class="in"><h2>Swords Master</h2><p>A caped hero throws a sword through wooden boards in a cheering stadium. Every board raises the multiplier. Cash out before the sword stops.</p><div class="tags"><span>3% GGR</span><span>Bets and cash-outs shown</span><span>Long range</span></div><button class="play">PLAY</button></div></div>
+<div class="card" data-g="dragon"><div class="ban b3">🐉</div><div class="in"><h2>Dragon Fly</h2><p>An Aviator-style crash game. A blue-and-gold dragon flies over the city while rooftop gunmen try to shoot it down.</p><div class="tags"><span>RTP 99%</span><span>Multi-currency</span><span>Auto cash-out</span></div><button class="play">PLAY</button></div></div>
+</div><p class="foot">Demo credits only, not real money. Other players’ bets and cash-outs are simulated.</p></div>
+<div id="ov"><div id="bar"><button id="bk">← Lobby</button><span id="ttl"></span></div><iframe id="fr" title="Game"></iframe></div>
+<script type="text/plain" id="src-monkey"><!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Monkey Jump</title>
+<meta name="claude:search" content="Monkey Jump is an Aviator-style crash game demo. A cartoon monkey hops across floating logs in a jungle river while a multiplier climbs; players bet and cash out before the monkey misses a log and splashes into the water. 97 percent RTP (3 percent house edge), live bet count, cashed-out total, multi-currency and an RTP simulator. Demo credits only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#120d1f;--card:#1d1630;--ink:#f4efff;--mut:#a79cc4;--line:#000;--acc:#ff9f1c;--win:#3ddc84;--lose:#ff5d73;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120d1f}}
+:root[data-theme="dark"]{--bg:#120d1f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+h1{font:900 26px Impact,'Arial Black',sans-serif;margin:0;letter-spacing:1px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bal{background:var(--card);border:2px solid #3a2d5c;border-radius:12px;padding:5px 12px;font-weight:800}
+.stage{position:relative;border:3px solid #3a2d5c;border-radius:16px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:560/320}
+.mult{position:absolute;left:0;right:0;top:30px;text-align:center;pointer-events:none;font:900 clamp(36px,11vw,58px)/1 Impact,'Arial Black',sans-serif;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+.mult.crash{color:var(--lose)}.mult.wait{font-size:clamp(24px,7vw,36px);-webkit-text-stroke:5px #000;color:#ffd166}
+.hud{position:absolute;top:6px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:6px}
+.hud span{background:rgba(0,0,0,.6);color:#fff;border-radius:10px;padding:3px 9px;font-size:13px;font-weight:700}.hud b{color:#ffd166}
+.hist{display:flex;gap:6px;overflow-x:auto;margin:10px 0;min-height:28px}
+.chip{flex:none;font-size:13px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--card);border:2px solid #3a2d5c}
+.chip.hi{color:var(--win)}.chip.lo{color:var(--lose)}
+.panel{background:var(--card);border:2px solid #3a2d5c;border-radius:14px;padding:12px}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+input{width:100%;font:inherit;padding:9px;border-radius:8px;border:2px solid #3a2d5c;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px;cursor:pointer;color:#1a0f00;background:var(--acc)}
+button.q{background:var(--bg);color:var(--ink);border:2px solid #3a2d5c;padding:6px;font-size:13px}
+#go{width:100%;font:900 22px Impact,'Arial Black',sans-serif;padding:14px;letter-spacing:1px}
+#go.cash{background:var(--win);color:#04200f}#go:disabled{opacity:.55}
+.bets{text-align:center;font-weight:800;font-size:14px;margin:8px 0 0;color:var(--mut)}.bets b{color:var(--ink)}.bets b#co{color:var(--win)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;font-size:14px}
+.stats div{background:var(--bg);border-radius:8px;padding:8px}.stats small{display:block;color:var(--mut);font-size:12px}
+.msg{min-height:22px;text-align:center;font-weight:800;margin:8px 0 0}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+select{width:100%;font:inherit;padding:9px;border-radius:8px;border:2px solid #3a2d5c;background:var(--bg);color:var(--ink)}summary{cursor:pointer}
+</style></head><body>
+<div class="wrap">
+<div class="top"><h1>🐒 MONKEY JUMP</h1><div class="bal">Balance: <span id="bal">1000.00</span></div></div>
+<div class="stage"><canvas id="cv" width="560" height="320"></canvas><div class="mult" id="mv">1.00x</div>
+<div class="hud"><span>👥 Bets: <b id="hb">0</b></span><span>💰 Cashed out: <b id="hc">0.00</b></span></div></div>
+<div class="bets">👥 Bets: <b id="nb">0</b> &nbsp;·&nbsp; 💰 Cashed out: <b id="co">0.00</b> <small style="font-weight:500">(you: <span id="cy">0.00</span> · other players simulated)</small></div>
+<div class="hist" id="hist"></div>
+<div class="panel">
+<div class="row"><div><label for="bet">Bet</label><input id="bet" type="number" min="1" step="1" value="10"></div>
+<div><label for="auto">Auto cash-out (x)</label><input id="auto" type="number" min="1.01" step="0.01" placeholder="off"></div></div>
+<div class="row"><button class="q" data-m="0.5">½</button><button class="q" data-m="2">2×</button><button class="q" data-m="max">Max</button></div>
+<button id="go">PLACE BET</button><div class="msg" id="msg"></div>
+<div class="stats"><div><small>Bets played</small><span id="sR">0</span></div><div><small>Wagered</small><span id="sW">0.00</span></div>
+<div><small>Paid out</small><span id="sP">0.00</span></div><div><small>Your session RTP</small><span id="sG">–</span></div></div></div>
+<details class="panel" style="margin-top:10px"><summary><b>⚙ Operator settings</b></summary>
+<div class="note" style="margin:6px 0 8px">Pick the currency players see. Operators can also link straight to one by adding it to the page link, e.g. #SZL, #USD or #ZAR. Default balance and minimum bet are scaled with indicative exchange rates; change them below if you like.</div>
+<div class="row"><div><label for="cur">Currency</label><select id="cur"></select></div></div>
+<div class="row"><div><label for="sb">Starting balance</label><input id="sb" type="number" min="0" step="any"></div><div><label for="mb">Minimum bet</label><input id="mb" type="number" min="0" step="any"></div></div>
+<button class="q" id="ap" style="width:100%">Apply and reset balance</button><div class="msg" id="cm"></div></details>
+<div class="panel" style="margin-top:10px"><b>RTP simulator</b>
+<div class="note" style="margin:4px 0 8px">Plays 1,000,000 rounds with random cash-out targets using the game’s own crash formula. Target RTP is 97% (house edge 3%); a single run can drift by about ±0.3%.</div>
+<button class="q" id="sim" style="width:100%">Run simulation</button><div class="msg" id="simOut"></div></div>
+<p class="note">Rounds run non-stop: place your bet during the countdown, then cash out before the monkey misses a log. Demo credits only, not real money. Crash point = 0.97 ÷ (1 − r), r uniform in [0,1), floored to 0.01 and never below 1.00. About 3% of rounds end at 1.00x, and P(reach x) = 0.97/x for any x of 1.01 or more, so the operator keeps 3% of every stake in the long run (RTP 97%). Cash-out opens at 1.01x. Amounts show in the operator’s chosen currency; the default balance and stakes use indicative exchange rates and can be changed in Operator settings.</p>
+</div>
+<script>
+(function(){
+var EDGE=.03,RATE=.1,W=560,GY=300,$=function(i){return document.getElementById(i)};
+var cv=$('cv'),cx=cv.getContext('2d');
+function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+function crashPoint(){var c=Math.floor((1-EDGE)/(1-rnd())*100)/100;return Math.max(1,Math.min(c,10000))}
+var st='wait',waitEnd=performance.now()+5000,bal=1000,bet=0,cashed=false,cashAmt=0,cur=1,crash=1,t0=0,crashAt=0,hist=[],stat={r:0,w:0,p:0},oth=[],othT=10+Math.floor(Math.random()*40),scroll=0,lastT=performance.now(),bullets=[],parts=[],hit=null,shooters=[],flash={},cs=null,landed=false,stars=[];
+for(var i=0;i<45;i++)stars.push([Math.random()*W,Math.random()*170,1+Math.random()*1.4]);
+function fmt(n){return n.toFixed(2)}
+var RT={USD:1,EUR:.92,GBP:.79,JPY:150,CNY:7.2,CHF:.88,CAD:1.36,AUD:1.5,NZD:1.65,HKD:7.8,SGD:1.34,KRW:1350,INR:84,IDR:16000,MYR:4.5,THB:35,PHP:57,VND:25000,PKR:280,BDT:120,LKR:300,NPR:135,MMK:2100,KHR:4100,LAK:21000,MNT:3400,KZT:480,UZS:12700,KGS:86,TJS:10.6,AZN:1.7,GEL:2.7,AMD:390,TRY:34,ILS:3.7,AED:3.67,SAR:3.75,QAR:3.64,KWD:.31,BHD:.38,OMR:.38,JOD:.71,IQD:1310,IRR:420000,LBP:89500,SYP:13000,YER:250,EGP:49,MAD:10,DZD:134,TND:3.1,LYD:4.8,SDG:600,ETB:120,KES:129,UGX:3700,TZS:2700,RWF:1350,BIF:2900,SZL:18,ZAR:18,LSL:18,BWP:13.6,NAD:18,MZN:64,ZMW:27,MWK:1750,AOA:900,NGN:1600,GHS:15,XOF:610,XAF:610,CDF:2800,MGA:4500,MUR:46,SCR:14,RUB:92,UAH:41,PLN:4,CZK:23,HUF:360,RON:4.6,BGN:1.8,RSD:108,ISK:138,NOK:11,SEK:10.7,DKK:6.9,MXN:19,BRL:5.5,ARS:1000,CLP:950,COP:4100,PEN:3.75,UYU:40,BOB:6.9,PYG:7800,VES:40,DOP:60,JMD:157,TTD:6.8,GTQ:7.7,CRC:510,HNL:25,NIO:37,CUP:24,HTG:131,BSD:1,BBD:2,FJD:2.25,PGK:3.9,WST:2.8,TOP:2.4,VUV:119,SBD:8.4,AFN:70,BTN:84,MVR:15.4,BND:1.34,MOP:8,TWD:32,SOS:570,DJF:178,ERN:15,GMD:70,GNF:8600,SLE:22.7,LRD:190,CVE:102,MRU:40,STN:22.4,KMF:460,SSP:1500,ALL:93,BAM:1.8,MKD:57,MDL:18,BYN:3.3};
+var CODE='USD',MINB=1,D=2,P=100,fm=null;
+function nice(x){var e=Math.pow(10,Math.floor(Math.log10(x))),m=x/e,n=m<1.5?1:m<3.5?2:m<7.5?5:10;return Number((n*e).toPrecision(6))}
+function money(n){return fm?fm.format(n):CODE+' '+n.toFixed(D)}
+function setCur(code,sb,mb){var r=RT[code]||1;CODE=code;try{fm=new Intl.NumberFormat('en',{style:'currency',currency:code,currencyDisplay:'code'});D=fm.resolvedOptions().maximumFractionDigits}catch(e){fm=null;D=2}
+P=Math.pow(10,D);MINB=Math.max(mb>0?mb:nice(r),1/P);bal=sb>=0?sb:nice(1000*r);stat={r:0,w:0,p:0};
+$('bet').value=Number((MINB*10).toPrecision(6));$('bet').min=MINB;$('bet').step=MINB;document.querySelector('label[for=bet]').textContent='Bet ('+code+')';$('cur').value=code;$('sb').value=bal;$('mb').value=MINB;
+try{localStorage.setItem('mj_cur',code)}catch(e){}ui();btn()}
+function msg(s,c){var m=$('msg');m.textContent=s;m.style.color=c||''}
+function ui(){$('bal').textContent=money(bal);$('sR').textContent=stat.r;$('sW').textContent=money(stat.w);$('sP').textContent=money(stat.p);$('sG').textContent=stat.w?(stat.p/stat.w*100).toFixed(1)+'%':'–'}
+function btn(){var g=$('go');g.className='';g.disabled=false;
+if(st==='wait')g.textContent=bet?'CANCEL BET ('+money(bet)+')':'PLACE BET';
+else if(st==='fly'&&bet&&!cashed&&cur>=1.01){g.className='cash';g.textContent='CASH OUT '+money(Math.floor(bet*cur*P)/P)}
+else{g.disabled=true;g.textContent=bet?(cashed?'CASHED OUT ✔':'Good luck…'):'Betting closed'}}
+function cash(m){cashed=true;var w=Math.floor(bet*m*P)/P;cashAmt=w;bal+=w;stat.p+=w;msg('Cashed out at '+fmt(m)+'x → +'+money(w-bet),'var(--win)');ui();btn()}
+$('go').onclick=function(){
+if(st==='wait'&&bet){bal+=bet;bet=0;msg('Bet cancelled');ui();btn()}
+else if(st==='wait'){var v=Math.floor(parseFloat($('bet').value)*P)/P;if(!(v>=MINB)||v>bal){msg(v>bal?'Not enough balance':'Minimum bet is '+money(MINB),'var(--lose)');return}
+bal-=v;bet=v;cashed=false;msg('Bet placed: '+money(v)+'. Jump coming up!');ui();btn()}
+else if(st==='fly'&&bet&&!cashed&&cur>=1.01)cash(cur)};
+document.querySelectorAll('.q[data-m]').forEach(function(b){b.onclick=function(){var m=b.dataset.m,v=parseFloat($('bet').value)||10;$('bet').value=m==='max'?Math.floor(bal*P)/P:Math.max(MINB,Number((Math.floor(v*parseFloat(m)/MINB)*MINB).toPrecision(8)))}});
+function mkOth(){oth=[];for(var i=0;i<othT;i++)oth.push({s:MINB*(5+Math.floor(rnd()*20)*10),tg:Math.floor((1.05+(-Math.log(1-rnd()))*2)*100)/100})}
+function pos(c){var p=Math.min(1,Math.log(c)/Math.log(12));return{x:70+210*p,y:215-115*(1-(1-p)*(1-p)),p:p,a:-Math.atan(1.1*(1-p))}}
+function startRound(now){crash=crashPoint();cur=1;st='fly';t0=now;landed=false;if(bet){stat.w+=bet;stat.r++}mkOth();ui();btn()}
+function endRound(now){st='crash';crashAt=now;cur=crash;hit=pos(crash);var b=null,bd=1e9;shooters.forEach(function(s){var d=Math.abs(s.x-hit.x)+Math.abs(s.y-hit.y)*.5;if(d<bd){bd=d;b=s}});cs=b?{wx:b.x+scroll,y:b.y-14}:{wx:hit.x+scroll+80,y:230};
+hist.unshift(crash);hist=hist.slice(0,20);$('hist').innerHTML=hist.map(function(h){return '<span class="chip '+(h>=2?'hi':'lo')+'">'+fmt(h)+'x</span>'}).join('');
+if(bet&&!cashed)msg('Splash! Fell at '+fmt(crash)+'x! Lost '+money(bet),'var(--lose)');ui();btn();
+setTimeout(function(){st='wait';othT=10+Math.floor(Math.random()*40);waitEnd=performance.now()+5000;cur=1;bet=0;cashed=false;cashAmt=0;parts=[];bullets=[];hit=null;msg('');ui();btn()},4300)}
+function Hh(i){var s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+function ellipse(x,y,rx,ry,col){cx.fillStyle=col;cx.beginPath();cx.ellipse(x,y,rx,ry,0,0,6.3);cx.fill()}
+var PER=.85,SP=120,MX=190,LY=236,WY=262;
+function mp(t){var q=(t/PER)%1;return{q:q,y:LY-64*Math.sin(Math.PI*q),vy:-64*Math.PI/PER*Math.cos(Math.PI*q)}}
+function monkey(x,y,q,air,dead,rot){cx.save();cx.translate(x,y);cx.rotate(rot||0);
+var BR='#8a5528',DK='#5e3716',TN='#ecd0a2',e=air?Math.sin(Math.PI*q):0,cr=air?0:3,OL='#2a1507';
+cx.lineCap='round';cx.lineJoin='round';
+cx.strokeStyle=DK;cx.lineWidth=5;cx.beginPath();cx.moveTo(-11,-20+cr);cx.quadraticCurveTo(-36,-22-e*8,-32,-46+e*8);cx.quadraticCurveTo(-30,-56,-21,-52);cx.stroke();
+cx.lineWidth=7;cx.beginPath();cx.moveTo(-5,-16+cr);cx.lineTo(-9-e*14,-6-e*6+cr);cx.lineTo(-3-e*20,-1-e*8+cr);cx.stroke();
+cx.fillStyle=BR;cx.strokeStyle=OL;cx.lineWidth=2;cx.beginPath();cx.ellipse(0,-24+cr,13,12,-.25,0,6.3);cx.fill();cx.stroke();ellipse(3,-22+cr,7,8,TN);
+cx.strokeStyle=DK;cx.lineWidth=6;cx.beginPath();cx.moveTo(6,-14+cr);cx.lineTo(10,-3+cr);cx.lineTo(16,cr);cx.stroke();
+cx.beginPath();cx.moveTo(8,-28+cr);cx.lineTo(17+e*13,-24-e*14+cr);cx.stroke();
+cx.strokeStyle='#f6d23c';cx.lineWidth=4;cx.beginPath();cx.arc(21+e*13,-30-e*14+cr,7,2.2,4.4);cx.stroke();
+cx.fillStyle=BR;cx.strokeStyle=OL;cx.lineWidth=2;ellipse(5,-43+cr,5,5,BR);ellipse(5,-43+cr,2.5,2.5,TN);
+cx.beginPath();cx.arc(14,-40+cr,11,0,6.3);cx.fill();cx.stroke();ellipse(18,-38+cr,8,7,TN);
+if(dead){cx.strokeStyle='#000';cx.lineWidth=1.8;cx.beginPath();cx.moveTo(16,-45+cr);cx.lineTo(22,-39+cr);cx.moveTo(22,-45+cr);cx.lineTo(16,-39+cr);cx.stroke()}
+else{ellipse(19,-42+cr,2.6,3,'#fff');ellipse(20,-42+cr,1.3,1.6,'#000')}
+ellipse(24,-38+cr,1.5,1.1,'#000');cx.strokeStyle='#000';cx.lineWidth=1.3;cx.beginPath();cx.arc(19,-35+cr,4,.2,2.4);cx.stroke();cx.restore()}
+function layer(off,par,sp,col,h,r){var k0=Math.floor(off*par/sp)-1;for(var k=k0;k<k0+W/sp+3;k++){var x=k*sp-off*par,th=h*(.7+Hh(k+par*50)*.6);cx.fillStyle=col;cx.fillRect(x-5,WY-th,10,th);var rr=r*(.8+Hh(k)*.5);cx.beginPath();cx.arc(x,WY-th,rr,0,6.3);cx.arc(x-rr*.8,WY-th+rr*.4,rr*.7,0,6.3);cx.arc(x+rr*.8,WY-th+rr*.4,rr*.7,0,6.3);cx.fill()}}
+function scene(now,dt){
+var tm=now/1000,i,k,t=0,u=(now-crashAt)/1000;
+if(st==='fly')t=(now-t0)/1000;else if(st==='crash')t=(crashAt-t0)/1000;
+var off=t/PER*SP,jf=off/SP,m=mp(t),air=st==='fly'&&m.q>.08&&m.q<.92;
+var g=cx.createLinearGradient(0,0,0,WY);g.addColorStop(0,'#17314a');g.addColorStop(.55,'#2f7a5b');g.addColorStop(1,'#d9c46a');cx.fillStyle=g;cx.fillRect(0,0,W,WY+20);
+var sg=cx.createRadialGradient(450,110,5,450,110,110);sg.addColorStop(0,'rgba(255,240,170,.95)');sg.addColorStop(1,'rgba(255,240,170,0)');cx.fillStyle=sg;cx.fillRect(330,0,230,230);ellipse(450,110,22,22,'#fff3b8');
+layer(off+tm*5,.15,90,'#12362c',150,34);layer(off+tm*5,.3,70,'#1b5a40',120,30);
+cx.strokeStyle='#2c8a4d';cx.lineWidth=3;for(i=0;i<8;i++){var vx=((i*83-off*.5-tm*10)%(W+90)+W+90)%(W+90)-45;cx.beginPath();cx.moveTo(vx,0);cx.quadraticCurveTo(vx+8,40+Hh(i)*40,vx-4,70+Hh(i+9)*60);cx.stroke()}
+cx.fillStyle='#fff7a0';for(i=0;i<14;i++){cx.globalAlpha=.4+.6*Math.sin(tm*2+i*2);cx.fillRect((i*47+tm*6*(1+i%3))%W,120+Hh(i)*110+Math.sin(tm+i)*8,2,2)}cx.globalAlpha=1;
+var wg=cx.createLinearGradient(0,WY,0,320);wg.addColorStop(0,'#2d8fa8');wg.addColorStop(1,'#0f3f57');cx.fillStyle=wg;cx.fillRect(0,WY,W,320-WY);
+cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=2;for(i=0;i<9;i++){var wx=((i*70-off*.8)%W+W)%W,wy=WY+8+(i%3)*14;cx.beginPath();cx.moveTo(wx,wy);cx.quadraticCurveTo(wx+10,wy-4+Math.sin(tm*3+i)*2,wx+20,wy);cx.stroke()}
+var cxp=MX+180;if(st!=='crash'){cx.fillStyle='#3d8f3a';cx.beginPath();cx.ellipse(cxp+Math.sin(tm)*6,WY+10,34,8,0,0,6.3);cx.fill();ellipse(cxp+Math.sin(tm)*6-8,WY+3,4,4,'#ffe066');ellipse(cxp+Math.sin(tm)*6+6,WY+3,4,4,'#ffe066');ellipse(cxp+Math.sin(tm)*6-8,WY+3,1.4,2.4,'#000');ellipse(cxp+Math.sin(tm)*6+6,WY+3,1.4,2.4,'#000')}
+for(k=Math.floor(jf)-2;k<Math.floor(jf)+6;k++){var lx=MX+(k-jf)*SP,by=Math.sin(tm*2+k)*1.5;if(st==='wait'){lx=MX+k*SP}
+cx.fillStyle='#8c5a2b';cx.strokeStyle='#2a1507';cx.lineWidth=2;cx.beginPath();cx.rect(lx-34,LY+by,68,16);cx.fill();cx.stroke();ellipse(lx-34,LY+8+by,4,8,'#b5834a');cx.strokeStyle='#2a1507';cx.stroke();ellipse(lx+34,LY+8+by,4,8,'#b5834a');
+cx.fillStyle='#3fae5a';cx.beginPath();cx.ellipse(lx+10,LY-1+by,9,3,0,0,6.3);cx.fill()}
+if(st==='wait'||st==='fly'){var rot=air?(m.q-.5)*.5:0,my=st==='wait'?LY+Math.sin(tm*2)*1.5:m.y;monkey(MX,my,m.q,air,false,rot)}
+if(st==='crash'){var w=u,x0=MX+55*w,y0=m.y+m.vy*w+520*w*w;
+if(!landed&&y0<WY){monkey(x0,y0,.5,true,false,w*9)}
+else{if(!landed){landed=true;hit={x:x0,y:WY};for(i=0;i<26;i++)parts.push({x:x0,y:WY,vx:(rnd()-.5)*160,vy:-60-rnd()*180,l:1,r:3,c:'170,225,255'})}
+var fx=hit.x,bob=Math.sin(tm*3)*2;cx.fillStyle='#3d8f3a';cx.beginPath();cx.ellipse(fx+40,WY+10,32,8,0,0,6.3);cx.fill();ellipse(fx+32,WY+3,4,4,'#ffe066');ellipse(fx+46,WY+3,4,4,'#ffe066');ellipse(fx+32,WY+3,1.4,2.4,'#000');ellipse(fx+46,WY+3,1.4,2.4,'#000');
+monkey(fx,WY+22+bob,0,false,true,.15);cx.fillStyle='rgba(45,143,168,.7)';cx.fillRect(fx-40,WY+8+bob,120,60)}
+if(u>.4){cx.font='900 30px Impact,Arial Black,sans-serif';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#000';cx.strokeText('SPLASH!',W/2,120);cx.fillStyle='#ff5d73';cx.fillText('SPLASH!',W/2,120)}}
+parts=parts.filter(function(p){return p.l>0});parts.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.l-=dt*1.2;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle='rgb('+p.c+')';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();cx.globalAlpha=1})}
+function frame(now){var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+scroll+=dt*(st==='fly'?40+Math.min(cur,30)*10:st==='crash'?Math.max(0,40*(1-(now-crashAt)/1200)):25);
+if(st==='wait'&&now>=waitEnd)startRound(now);
+if(st==='fly'){var t=(now-t0)/1000,e=Math.exp(RATE*t),a=parseFloat($('auto').value);cur=Math.min(Math.max(1,Math.floor(e*100)/100),crash);
+if(bet&&!cashed&&a>=1.01&&a<=crash&&cur>=a)cash(a);
+if(e>=crash)endRound(now);else if(bet&&!cashed)btn()}
+scene(now,dt);
+var pw=st==='wait'?Math.min(1,Math.max(0,1-(waitEnd-now)/5000)):1,nbv=Math.floor(othT*Math.pow(pw,.6))+(bet?1:0);$('nb').textContent=nbv;$('hb').textContent=nbv;
+var co=0;if(st==='fly'||st==='crash')oth.forEach(function(o){if(o.tg<=cur&&o.tg<=crash)co+=o.s*o.tg});if(cashed)co+=cashAmt;$('co').textContent=money(co);$('hc').textContent=money(co);$('cy').textContent=money(cashed?cashAmt:0);
+var mv=$('mv');mv.textContent=st==='wait'?'BET NOW! '+Math.max(1,Math.ceil((waitEnd-now)/1000)):fmt(cur)+'x';mv.className='mult'+(st==='crash'?' crash':st==='wait'?' wait':'');
+requestAnimationFrame(frame)}
+$('sim').onclick=function(){var N=1000000,w=0,p=0;for(var i=0;i<N;i++){var c=crashPoint(),tg=1.01+Math.floor(rnd()*1500)/100;w+=1;if(c>=tg)p+=tg}
+var r=p/w*100;$('simOut').textContent=N.toLocaleString()+' rounds → RTP '+r.toFixed(2)+'% (house edge '+(100-r).toFixed(2)+'%)'};
+var sel=$('cur'),list;try{list=Intl.supportedValuesOf('currency').slice()}catch(e){list=[]}
+Object.keys(RT).forEach(function(c){if(list.indexOf(c)<0)list.push(c)});list.sort();
+var dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'currency'})}catch(e){}
+list.forEach(function(c){var o=document.createElement('option'),n='';o.value=c;try{n=dn.of(c)}catch(e){}o.textContent=c+(n&&n!==c?' – '+n:'');sel.appendChild(o)});
+sel.onchange=function(){var r=RT[sel.value]||1;$('sb').value=nice(1000*r);$('mb').value=nice(r)};
+$('ap').onclick=function(){if(!(st==='wait'&&!bet)){$('cm').textContent='Change the currency between rounds, with no bet placed.';return}setCur(sel.value,parseFloat($('sb').value),parseFloat($('mb').value));$('cm').textContent='Currency set to '+sel.value};
+function fromHash(){var c=(location.hash||'').slice(1).toUpperCase();return list.indexOf(c)>=0?c:null}
+addEventListener('hashchange',function(){var c=fromHash();if(c&&st==='wait'&&!bet)setCur(c)});
+var c0=fromHash();if(!c0){try{c0=localStorage.getItem('mj_cur')}catch(e){}}if(list.indexOf(c0)<0)c0='USD';
+setCur(c0);requestAnimationFrame(frame);
+})();
+<\/script></body></html>
+</script>
+<script type="text/plain" id="src-swords"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swords Master</title>
+<meta name="claude:search" content="Swords Master is a cartoon crash game demo. A caped, Batman-like hero throws a sword through wooden boards (x1, x2, x3, x4, x10) in a cheering stadium and players cash out as the multiplier climbs before the sword stops. He faints when the sword stops. Shows the number of bets and has a 3 percent house edge (GGR) simulator. Similar to Aviator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff7d6;--card:#fff;--ink:#1a1a1a;--mut:#666;--line:#1a1a1a;--acc:#ffd400;--win:#1f9d55;--lose:#e53935;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161f;--card:#1f2330;--ink:#f3f3f3;--mut:#a4a8b8;--line:#000;--win:#3ddc84;--lose:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#14161f;--card:#1f2330;--ink:#f3f3f3;--mut:#a4a8b8;--line:#000;--win:#3ddc84;--lose:#ff6b6b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+h1{font:900 26px Impact,'Arial Black',sans-serif;margin:0;letter-spacing:1px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bal{background:var(--card);border:3px solid var(--line);border-radius:12px;padding:5px 12px;font-weight:800}
+.stage{position:relative;border:4px solid #000;border-radius:16px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:560/320}
+.mult{position:absolute;left:0;right:0;top:30px;text-align:center;pointer-events:none;font:900 clamp(36px,11vw,60px)/1 Impact,'Arial Black',sans-serif;color:#ffd400;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.3)}
+.mult.crash{color:#ff4d4d}
+.hud{position:absolute;top:6px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:6px}
+.hud span{background:rgba(0,0,0,.6);color:#fff;border-radius:10px;padding:3px 9px;font-size:13px;font-weight:700}
+.hud b{color:#ffd400}
+.mult.wait{font-size:clamp(30px,9vw,46px);-webkit-text-stroke:5px #000}
+.hist{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.chip{flex:none;font-size:13px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--card);border:2px solid var(--line)}
+.chip.hi{color:var(--win)}.chip.lo{color:var(--lose)}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+input{width:100%;font:inherit;padding:9px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:800;border:3px solid #000;border-radius:12px;padding:12px;cursor:pointer;color:#000;background:var(--acc)}
+button.q{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:6px;font-size:13px}
+#go{width:100%;font:900 24px Impact,'Arial Black',sans-serif;padding:14px;letter-spacing:1px;box-shadow:0 5px 0 #000}
+#go.cash{background:var(--win);color:#fff}#go:disabled{opacity:.55}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;font-size:14px}
+.stats div{background:var(--bg);border-radius:8px;padding:8px}.stats small{display:block;color:var(--mut);font-size:12px}
+.msg{min-height:22px;text-align:center;font-weight:800;margin:8px 0 0}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>⚔️ SWORDS MASTER</h1><div class="bal">Balance: <span id="bal">1000.00</span></div></div>
+  <div class="stage"><canvas id="cv" width="560" height="320"></canvas><div class="mult" id="mv">1.00x</div><div class="hud"><span>📏 Distance: <b id="hd">0.0 m</b></span><span>Multiplier: <b id="hm">1.00x</b></span><span>👥 Bets: <b id="hb">0</b></span></div></div>
+  <div class="bets" style="text-align:center;font-weight:800;font-size:14px;margin:8px 0 0;color:var(--mut)">👥 Bets: <b id="nb" style="color:var(--ink)">0</b> &nbsp;·&nbsp; 💰 Cashed out: <b id="co" style="color:var(--win)">0.00</b> <small style="font-weight:500">(you: <span id="cy">0.00</span> · other players simulated)</small></div>
+  <div class="hist" id="hist"></div>
+  <div class="panel">
+    <div class="row">
+      <div><label for="bet">Bet</label><input id="bet" type="number" min="1" step="1" value="10"></div>
+      <div><label for="auto">Auto cash-out (x)</label><input id="auto" type="number" min="1.01" step="0.01" placeholder="off"></div>
+    </div>
+    <div class="row"><button class="q" data-m="0.5">½</button><button class="q" data-m="2">2×</button><button class="q" data-m="max">Max</button></div>
+    <button id="go">THROW!</button>
+    <div class="msg" id="msg"></div>
+    <div class="stats">
+      <div><small>Bets played</small><span id="sR">0</span></div>
+      <div><small>Wagered</small><span id="sW">0.00</span></div>
+      <div><small>Paid out</small><span id="sP">0.00</span></div>
+      <div><small>Your session GGR</small><span id="sG">–</span></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:10px">
+    <b>GGR simulator</b>
+    <div class="note" style="margin:4px 0 8px">Plays 1,000,000 throws with random cash-out targets using the game's own crash formula. Target GGR is 3% (RTP 97%); a single run can drift by about ±0.3%.</div>
+    <button class="q" id="sim" style="width:100%">Run simulation</button>
+    <div class="msg" id="simOut"></div>
+  </div>
+  <p class="note">Rounds run non-stop: place your bet during the countdown before each throw. Demo credits only, not real money. Crash point = 0.97 ÷ (1 − r), r uniform in [0,1), floored to 0.01 and never below 1.00. About 4% of rounds crash at 1.00x, and P(reach x) = 0.97/x for any x of 1.01 or more, so the operator keeps 3% of every stake in the long run. Distance = multiplier: every 10 m adds 1x (10 m = x1, 20 m = x2, 30 m = x3, 40 m = x4 … 100 m = x10). A bird flies past at 100 m and a visitor from space waves at 500 m.</p>
+</div>
+<script>
+(function(){
+var EDGE=0.03,RATE=0.16,RUN=1.4,W=560,H=320,$=function(i){return document.getElementById(i)};
+var cv=$('cv'),cx=cv.getContext('2d');
+function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+function crashPoint(){var c=Math.floor((1-EDGE)/(1-rnd())*100)/100;return Math.max(1,Math.min(c,10000))}
+var cashAmt=0,oth=[],fell=false,othT=8+Math.floor(Math.random()*40),st='wait',waitEnd=performance.now()+5000,bal=1000,bet=0,cashed=false,cur=1,crash=1,tRun=0,t0=0,crashAt=0,birdAt=0,hist=[],stat={r:0,w:0,p:0},parts=[],land=null,view=31,dist=0,lch=false,lp={x:125,y:190,a:-1};
+var stars=[],cols=['#e53935','#1e88e5','#fdd835','#8e24aa','#fb8c00','#43a047'];
+for(var i=0;i<40;i++)stars.push([Math.random()*W,Math.random()*200,1+Math.random()*1.5]);
+function fmt(n){return n.toFixed(2)}
+function msg(s,c){var m=$('msg');m.textContent=s;m.style.color=c||''}
+function ui(){$('bal').textContent=fmt(bal);$('sR').textContent=stat.r;$('sW').textContent=fmt(stat.w);$('sP').textContent=fmt(stat.p);
+ $('sG').textContent=stat.w?((stat.w-stat.p)/stat.w*100).toFixed(1)+'%':'–'}
+function btn(){var g=$('go');g.className='';g.disabled=false;
+ if(st==='wait')g.textContent=bet?'CANCEL BET ('+fmt(bet)+')':'PLACE BET';
+ else if(st==='fly'&&!lch&&bet&&!cashed&&false){g.disabled=true;g.textContent='Cash out opens at 1.20x'}
+ else if(st==='fly'&&!lch&&bet&&!cashed){g.className='cash';g.textContent='CASH OUT '+fmt(Math.floor(bet*cur*100)/100)}
+ else{g.disabled=true;g.textContent=bet?(cashed?'CASHED OUT ✔':'Good luck…'):'Betting closed'}}
+function cash(m){cashed=true;var w=Math.floor(bet*m*100)/100;cashAmt=w;bal+=w;stat.p+=w;msg('Cashed out at '+fmt(m)+'x → +'+fmt(w-bet),'var(--win)');ui();btn()}
+$('go').onclick=function(){
+ if(st==='wait'&&bet){bal+=bet;bet=0;msg('Bet cancelled');ui();btn()}
+ else if(st==='wait'){var v=Math.floor(parseFloat($('bet').value)*100)/100;
+  if(!(v>=1)||v>bal){msg('Invalid bet','var(--lose)');return}
+  bal-=v;bet=v;cashed=false;msg('Bet placed: '+fmt(v)+'. Next throw coming up!');ui();btn()}
+ else if(st==='fly'&&!lch&&bet&&!cashed)cash(cur)};
+document.querySelectorAll('.q[data-m]').forEach(function(b){b.onclick=function(){var m=b.dataset.m,v=parseFloat($('bet').value)||10;
+ $('bet').value=m==='max'?Math.floor(bal):Math.max(1,Math.floor(v*parseFloat(m)))}});
+function endRound(now){st='crash';crashAt=now;cur=crash;view=Math.max(view,dist*1.12);land={x:xOf(dist),d:0};
+ hist.unshift(crash);hist=hist.slice(0,20);
+ $('hist').innerHTML=hist.map(function(h){return '<span class="chip '+(h>=2?'hi':'lo')+'">'+fmt(h)+'x</span>'}).join('');
+ if(bet&&!cashed)msg(fell?'He tripped and fell before the throw! Lost '+fmt(bet):'THUD! Sword stopped at '+fmt(crash)+'x. Lost '+fmt(bet),'var(--lose)');
+ ui();btn();
+ setTimeout(function(){st='wait';othT=8+Math.floor(Math.random()*40);waitEnd=performance.now()+5000;cur=1;dist=0;view=31;bet=0;cashed=false;birdAt=0;parts=[];msg('');ui();btn()},3600)}
+function mkOth(){oth=[];for(var i=0;i<othT;i++)oth.push({s:5+Math.floor(rnd()*20)*10,tg:Math.floor((1.2+(-Math.log(1-rnd()))*2)*100)/100})}
+function startRound(now){crash=crashPoint();fell=false;cashAmt=0;mkOth();cur=1;st='run';tRun=now;view=31;dist=0;lch=true;if(bet){stat.w+=bet;stat.r++}ui();btn()}
+function xOf(d){return 205+d/view*(W-235)}
+function yOf(d){return 190+25*(1-Math.exp(-d/45))}
+function ang(d){return Math.atan2(25*Math.exp(-d/45)/45,(W-235)/view)}
+
+function ln(a,b,c,d,col,w){cx.lineCap='round';cx.strokeStyle='#000';cx.lineWidth=w+3;cx.beginPath();cx.moveTo(a,b);cx.lineTo(c,d);cx.stroke();cx.strokeStyle=col;cx.lineWidth=w;cx.stroke()}
+function jav(x,y,a){cx.save();cx.translate(x,y);cx.rotate(a);cx.scale(.6,.6);cx.lineWidth=4;cx.strokeStyle='#000';
+ cx.fillStyle='#5a3a1a';cx.fillRect(-52,-5,22,10);cx.strokeRect(-52,-5,22,10);cx.fillStyle='#ffd400';cx.fillRect(-32,-14,8,28);cx.strokeRect(-32,-14,8,28);
+
+ cx.fillStyle='#dfe8f0';cx.beginPath();cx.moveTo(-24,-7);cx.lineTo(44,-7);cx.lineTo(62,0);cx.lineTo(44,7);cx.lineTo(-24,7);cx.closePath();cx.fill();cx.stroke();cx.restore()}
+function ath(x,mode,tm,k){
+ cx.save();cx.translate(x,276);cx.scale(1.5,1.5);
+ if(mode==='faint')cx.rotate((fell?1:-1)*Math.PI/2*(1-Math.pow(1-k,2)));
+ var run=mode==='run',sw=run?Math.sin(tm*18):0;
+ if(run)cx.translate(0,-Math.abs(sw)*5);
+ var SK='#2b2f3a',F,B;
+ cx.fillStyle='#14161f';cx.lineWidth=3;cx.strokeStyle='#000';cx.beginPath();cx.moveTo(-8,-52);cx.quadraticCurveTo(-34-(run?14:0),-34+sw*6,-30-(run?16:0),-6);cx.lineTo(-6,-26);cx.closePath();cx.fill();cx.stroke();
+ if(mode==='throw'){F=[28,-88];B=[-20,-48]}else if(mode==='faint'){F=[24,-30];B=[-24,-30]}
+ else if(run){F=[20+sw*6,-56];B=[-14-sw*8,-34+sw*4]}else{F=[20,-56];B=[-14,-34]}
+ for(var s=-1;s<=1;s+=2){var sl=mode==='faint'?s*3:sw*s*16;ln(s*6,-18,s*6+sl,-2,SK,6);
+  cx.fillStyle='#fff';cx.beginPath();cx.ellipse(s*6+sl+3,-1,8,4,0,0,6.3);cx.fill();cx.lineWidth=2;cx.strokeStyle='#000';cx.stroke()}
+ ln(-6,-48,B[0],B[1],SK,6);
+ cx.lineWidth=3;cx.strokeStyle='#000';
+ cx.fillStyle='#1b1e28';cx.fillRect(-11,-28,22,12);cx.strokeRect(-11,-28,22,12);
+ cx.fillStyle='#3a3f4d';cx.fillRect(-11,-52,22,25);cx.strokeRect(-11,-52,22,25);
+ cx.fillStyle='#fff';cx.font='bold 14px sans-serif';cx.textAlign='center';cx.fillText('🦇',0,-33);
+ ln(6,-48,F[0],F[1],SK,6);
+ cx.fillStyle=SK;cx.lineWidth=3;cx.strokeStyle='#000';cx.beginPath();cx.arc(0,-76,22,0,6.3);cx.fill();cx.stroke();
+ cx.fillStyle='#14161f';cx.beginPath();cx.moveTo(-20,-92);cx.lineTo(-16,-112);cx.lineTo(-6,-98);cx.moveTo(20,-92);cx.lineTo(16,-112);cx.lineTo(6,-98);cx.fill();cx.stroke();cx.fillStyle='#f2b27a';cx.beginPath();cx.arc(0,-76,22,0.05*Math.PI,0.95*Math.PI);cx.fill();
+ if(mode==='faint'){cx.strokeStyle='#000';cx.lineWidth=3;cx.beginPath();[-8,8].forEach(function(e){cx.moveTo(e-4,-84);cx.lineTo(e+4,-76);cx.moveTo(e+4,-84);cx.lineTo(e-4,-76)});cx.stroke();
+  cx.beginPath();cx.moveTo(-6,-66);cx.lineTo(0,-69);cx.lineTo(6,-66);cx.stroke()}
+ else{[-8,8].forEach(function(e){cx.fillStyle='#fff';cx.lineWidth=2;cx.strokeStyle='#000';cx.beginPath();cx.arc(e,-80,6,0,6.3);cx.fill();cx.stroke();cx.fillStyle='#000';cx.beginPath();cx.arc(e+2,-80,2.6,0,6.3);cx.fill()});
+  cx.lineWidth=3;cx.strokeStyle='#000';
+  if(run||mode==='throw'){cx.fillStyle='#7a1010';cx.beginPath();cx.ellipse(2,-66,8,10,0,0,6.3);cx.fill();cx.stroke()}
+  else{cx.beginPath();cx.arc(0,-72,11,0.15*Math.PI,0.85*Math.PI);cx.stroke()}}
+ cx.restore()}
+function pbubble(x,y,t){cx.fillStyle='#fff';cx.strokeStyle='#000';cx.lineWidth=3;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+16,y);cx.lineTo(x+16,y+26);cx.lineTo(x+4,y+28);cx.lineTo(x-4,y+26);cx.closePath();
+ cx.rect(x-6,y-6,100,34);cx.fill();cx.stroke();cx.fillStyle='#000';cx.font='900 22px Impact,Arial Black,sans-serif';cx.textAlign='left';cx.fillText(t,x+2,y+19)}
+function plank(x,y0,h,dx,dy,r,lab){cx.save();cx.translate(x+dx,y0+dy);cx.rotate(r);cx.fillStyle='#c68642';cx.strokeStyle='#000';cx.lineWidth=3;cx.fillRect(-12,0,24,h);cx.strokeRect(-12,0,24,h);cx.fillStyle='#a86a2e';cx.fillRect(-12,0,5,h);
+ if(lab){cx.fillStyle='#fff';cx.font='900 13px Impact,Arial Black,sans-serif';cx.textAlign='center';cx.fillText('x'+lab/10,0,h/2+5)}cx.restore()}
+function scene(now){
+ var tm=now/1000,u=(now-crashAt)/1000,s=0,i;
+ function sp(c){return Math.min(1,(Math.log(c)-Math.log(15))/(Math.log(50)-Math.log(15)))}
+ if(st==='fly'&&cur>=15)s=sp(cur);
+ if(st==='crash'&&crash>=15)s=sp(crash)*Math.max(0,1-u/1.2);
+ var g=cx.createLinearGradient(0,0,0,240);g.addColorStop(0,'#2aa8f2');g.addColorStop(1,'#bfeaff');cx.fillStyle=g;cx.fillRect(0,0,W,250);
+ if(s>0){cx.globalAlpha=s;cx.fillStyle='#07061f';cx.fillRect(0,0,W,250);cx.fillStyle='#fff';stars.forEach(function(p){cx.fillRect(p[0],p[1],p[2],p[2])});cx.globalAlpha=1}
+ cx.fillStyle='rgba(255,255,255,'+(1-s)+')';
+ for(i=0;i<4;i++){var x=((i*170+tm*(10+i*4))%(W+160))-80,y=28+(i*37)%70;cx.beginPath();cx.arc(x,y,16,0,6.3);cx.arc(x+18,y-8,20,0,6.3);cx.arc(x+40,y,16,0,6.3);cx.arc(x+20,y+6,16,0,6.3);cx.fill()}
+ cx.fillStyle='#8d97a3';cx.fillRect(0,140,W,104);
+ var amp=4+Math.min(10,cur*.6);
+ for(var r=0;r<3;r++)for(var c=0;c<28;c++){var px=c*21+(r%2)*10+8,jy=Math.abs(Math.sin(tm*5+c*1.3+r))*amp,by=185+r*24-jy;
+  cx.strokeStyle='#f2b27a';cx.lineWidth=3;cx.beginPath();cx.moveTo(px-7,by+8);cx.lineTo(px-11,by-8-jy*.3);cx.moveTo(px+7,by+8);cx.lineTo(px+11,by-8-jy*.3);cx.stroke();
+  cx.fillStyle=cols[(c*7+r*3)%6];cx.beginPath();cx.arc(px,by+10,8,0,6.3);cx.fill();
+  cx.fillStyle='#f2b27a';cx.beginPath();cx.arc(px,by-2,6,0,6.3);cx.fill()}
+ for(i=0;i<14;i++){cx.fillStyle=i%2?'#ffd400':'#e53935';cx.fillRect(i*40,236,40,14)}
+ cx.fillStyle='#55c142';cx.fillRect(0,250,W,70);cx.fillStyle='rgba(0,0,0,.07)';
+ for(i=0;i<14;i+=2)cx.fillRect(i*40,250,40,70);
+ cx.textAlign='center';cx.font='900 12px Impact,Arial Black,sans-serif';
+ var FL=[0,10,20,30,40,100,200,300,400,500,750,1000,1500,2000,3000,5000],lastX=-99;
+ for(i=0;i<FL.length;i++){var fd=FL[i],kx=xOf(fd);if(kx>W-6)break;if(fd>0&&kx-lastX<30)continue;lastX=kx;
+  cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=2;cx.beginPath();cx.moveTo(kx-9,254);cx.quadraticCurveTo(kx+9,286,kx-9,318);cx.stroke();
+  cx.fillStyle='#fff';cx.fillText(fd+'m',kx-2,291);
+  if(fd){cx.fillStyle='#ffd400';cx.fillText('x'+fd/10,kx-2,306);var cp=dist>=fd?Math.min(1,(dist-fd)/8+.05):0;if(!cp)plank(kx,150,104,0,0,0,fd);else{plank(kx,202,52,0,0,0,0);plank(kx,150,52,cp*16,-cp*30,cp*1.3,0)}}}
+ var ax=90,mode='idle',k=0;
+ if(st==='run'){ax=90+70*Math.min(1,(now-tRun)/1000/RUN);mode='run'}
+ else if(st==='fly'){ax=160;mode=(now-t0)/1000<.5?'throw':'idle'}
+ else if(st==='crash'){ax=fell?125+Math.min(25,u*50):160;mode=fell?'faint':(u>.5?'faint':'idle');k=fell?Math.min(1,u/.35):Math.min(1,Math.max(0,(u-.5)/.35))}
+ ath(ax,mode,tm,k);
+ if(mode==='faint'&&k>=1){cx.font='22px serif';cx.textAlign='center';for(i=0;i<3;i++){var q=tm*4+i*2.1;cx.fillText('✨',ax-114+Math.cos(q)*26,252+Math.sin(q)*8)}}
+ if(st==='wait'||st==='run')jav(ax+32,192,-0.3);
+ if(st==='run')pbubble(ax+40,78,'Yeeee!');
+ if(st==='fly'){var a=ang(dist),tip={x:xOf(dist),y:yOf(dist)},p={x:tip.x-Math.cos(a)*37,y:tip.y-Math.sin(a)*37};
+  cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=2;cx.setLineDash([6,6]);cx.beginPath();for(i=0;i<=40;i++){var dd=dist*i/40;i?cx.lineTo(xOf(dd),yOf(dd)):cx.moveTo(xOf(dd),yOf(dd))}cx.stroke();cx.setLineDash([]);
+  for(i=8;i>=1;i--){var dq=Math.max(0,dist-(i*7+42)*view/325),q2={x:xOf(dq),y:yOf(dq)};cx.fillStyle='rgba(255,255,255,'+(.8-i*.09)+')';cx.beginPath();cx.arc(q2.x,q2.y,7-i*.7,0,6.3);cx.fill()}
+  lp={x:p.x,y:p.y,a:a};
+  for(var j=-1;j<=1;j++){var ox=-Math.sin(a)*j*7,oy=Math.cos(a)*j*7,d1=34+Math.abs(j)*5,d2=58+Math.abs(j)*9;
+   cx.lineCap='round';cx.strokeStyle='#000';cx.lineWidth=7;cx.beginPath();cx.moveTo(lp.x+ox-Math.cos(a)*d1,lp.y+oy-Math.sin(a)*d1);cx.lineTo(lp.x+ox-Math.cos(a)*d2,lp.y+oy-Math.sin(a)*d2);cx.stroke();
+   cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke()}
+  jav(lp.x,lp.y,a)}
+ if(st==='crash'&&fell){jav(ax+84,270,.05);if(u>.2)pbubble(ax-20,70,'OOF!')}
+ if(st==='crash'&&!fell){var tipx=land.x,tipy=282,dT=.55,ex=tipx-Math.cos(1.4)*37,ey=tipy-Math.sin(1.4)*37;
+  if(u<dT){var qq=u/dT;jav(lp.x+(ex-lp.x)*qq,lp.y+(ey-lp.y)*qq*qq,lp.a+(1.4-lp.a)*qq)}
+  else{var w=u-dT,aa=1.4+.14*Math.sin(w*30)*Math.exp(-4*w);jav(tipx-Math.cos(aa)*37,tipy-Math.sin(aa)*37,aa);
+   if(!land.d){land.d=1;for(i=0;i<16;i++)parts.push({x:tipx,y:tipy,vx:(Math.random()-.5)*5,vy:-Math.random()*3.5,l:1})}
+   if(w<1.2){var sz=34*(1+.15*Math.sin(w*22))*Math.min(1,w*8);cx.save();cx.translate(Math.min(W-90,Math.max(90,tipx)),215);cx.rotate(-.1);
+    cx.fillStyle='#ffd400';cx.strokeStyle='#000';cx.lineWidth=4;cx.beginPath();
+    for(i=0;i<16;i++){var rr=(i%2?.9:1.5)*sz*1.5,t2=i*Math.PI/8;cx.lineTo(Math.cos(t2)*rr*1.4,Math.sin(t2)*rr*.8)}
+    cx.closePath();cx.fill();cx.stroke();cx.font='900 '+Math.round(sz)+'px Impact,Arial Black,sans-serif';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#fff';cx.strokeText('THUD!',0,sz*.35);cx.fillStyle='#e53935';cx.fillText('THUD!',0,sz*.35);cx.restore()}}}
+ if(st==='fly'){cx.fillStyle='rgba(0,0,0,.2)';cx.beginPath();cx.ellipse(lp.x,300,14,4,0,0,6.3);cx.fill()}
+ if(false){var dm=Math.round(Math.min(1,Math.log(cur)/Math.log(60))*100);cx.font='900 20px Impact,Arial Black,sans-serif';cx.textAlign='right';cx.lineWidth=5;cx.strokeStyle='#000';cx.strokeText('📏 '+dm+' m',W-12,28);cx.fillStyle='#ffd400';cx.fillText('📏 '+dm+' m',W-12,28)}
+ parts=parts.filter(function(p){return p.l>0});
+ parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.l-=.02;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle='#f3e8cf';cx.strokeStyle='#000';cx.lineWidth=2;cx.beginPath();cx.arc(p.x,p.y,6+(1-p.l)*12,0,6.3);cx.fill();cx.stroke();cx.globalAlpha=1});
+ if(birdAt){var bu=(now-birdAt)/1000;if(bu<3.6){var bx=W+60-bu/3.6*(W+170),by2=62+Math.sin(bu*5)*8;
+  cx.font='36px serif';cx.textAlign='center';cx.fillText('🐦',bx,by2);
+  cx.strokeStyle='#000';cx.lineWidth=2;cx.beginPath();cx.moveTo(bx-4,by2+4);cx.lineTo(bx-14,by2+16);cx.stroke();
+  cx.fillStyle='#fff';cx.fillRect(bx-34,by2+16,50,24);cx.strokeRect(bx-34,by2+16,50,24);cx.fillStyle='#e53935';cx.font='900 18px Impact,Arial Black,sans-serif';cx.fillText('10x!',bx-9,by2+34)}}
+ if(st==='fly'&&cur>=50){cx.font='40px serif';cx.textAlign='center';cx.fillText('👽',lp.x-60,lp.y+46);cx.font='24px serif';cx.fillText('👋',lp.x-28,lp.y+34+Math.sin(tm*9)*6)}}
+function frame(now){
+ if(st==='wait'&&now>=waitEnd)startRound(now);
+ if(st==='run'&&fell&&now-tRun>=700)endRound(now);
+ else if(st==='run'&&now-tRun>=RUN*1000){st='fly';t0=now;lp={x:xOf(0),y:yOf(0),a:ang(0)};lch=true;btn()}
+ if(st==='fly'){var t=(now-t0)/1000,LPH=.7,a=parseFloat($('auto').value);
+  if(t<LPH){cur=1;dist=10*(1-Math.pow(1-t/LPH,2))}
+  else{if(lch){lch=false;btn()}cur=Math.floor(Math.exp(RATE*(t-LPH))*100)/100;dist=cur*10}
+  var a=parseFloat($('auto').value);
+  if(bet&&!cashed&&a>=1.01&&a<=crash&&cur>=a)cash(a);
+  view+=(Math.max(31,dist*1.12)-view)*.2;
+  if(t>=LPH&&cur>=crash){dist=crash*10;endRound(now)}
+  else{if(cur>=10&&!birdAt)birdAt=now;if(bet&&!cashed)btn()}}
+ scene(now);
+ var pw=st==='wait'?Math.min(1,Math.max(0,1-(waitEnd-now)/5000)):1;var nbv=Math.floor(othT*Math.pow(pw,.6))+(bet?1:0);$('nb').textContent=nbv;$('hb').textContent=nbv;var co=0;if(st==='fly'||st==='crash')oth.forEach(function(o){if(o.tg<=cur&&o.tg<=crash)co+=o.s*o.tg});if(cashed)co+=cashAmt;$('co').textContent=fmt(co);$('cy').textContent=fmt(cashed?cashAmt:0);
+ $('hd').textContent=dist.toFixed(1)+' m';$('hm').textContent=fmt(cur)+'x';
+ var mv=$('mv');mv.textContent=st==='wait'?'BET NOW! '+Math.max(1,Math.ceil((waitEnd-now)/1000)):fmt(cur)+'x';mv.className='mult'+(st==='crash'?' crash':st==='wait'?' wait':'');
+ requestAnimationFrame(frame)}
+$('sim').onclick=function(){
+ var N=1000000,w=0,p=0;
+ for(var i=0;i<N;i++){var c=crashPoint(),tg=1.05+Math.floor(rnd()*1500)/100;w+=1;if(c>=tg)p+=tg}
+ var gg=(w-p)/w*100;
+ $('simOut').textContent=N.toLocaleString()+' throws → GGR '+gg.toFixed(2)+'% (RTP '+(100-gg).toFixed(2)+'%)'};
+ui();btn();requestAnimationFrame(frame);
+})();
+<\/script>
+</body>
+</html>
+</script>
+<script type="text/plain" id="src-dragon"><!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dragon Fly</title>
+<meta name="claude:search" content="Dragon Fly is an Aviator-style crash game demo. A blue-and-gold dragon flies over a night city while a rising multiplier climbs; players bet, cash out in time, or lose when rooftop gunmen shoot the dragon down. 99 percent RTP (1 percent house edge), live bet count, cashed-out total and an RTP simulator. Switchable currencies for game operators. Demo credits only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#120d1f;--card:#1d1630;--ink:#f4efff;--mut:#a79cc4;--line:#000;--acc:#ff9f1c;--win:#3ddc84;--lose:#ff5d73;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120d1f}}
+:root[data-theme="dark"]{--bg:#120d1f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+h1{font:900 26px Impact,'Arial Black',sans-serif;margin:0;letter-spacing:1px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bal{background:var(--card);border:2px solid #3a2d5c;border-radius:12px;padding:5px 12px;font-weight:800}
+.stage{position:relative;border:3px solid #3a2d5c;border-radius:16px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:560/320}
+.mult{position:absolute;left:0;right:0;top:30px;text-align:center;pointer-events:none;font:900 clamp(36px,11vw,58px)/1 Impact,'Arial Black',sans-serif;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+.mult.crash{color:var(--lose)}.mult.wait{font-size:clamp(24px,7vw,36px);-webkit-text-stroke:5px #000;color:#ffd166}
+.hud{position:absolute;top:6px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;gap:6px}
+.hud span{background:rgba(0,0,0,.6);color:#fff;border-radius:10px;padding:3px 9px;font-size:13px;font-weight:700}.hud b{color:#ffd166}
+.hist{display:flex;gap:6px;overflow-x:auto;margin:10px 0;min-height:28px}
+.chip{flex:none;font-size:13px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--card);border:2px solid #3a2d5c}
+.chip.hi{color:var(--win)}.chip.lo{color:var(--lose)}
+.panel{background:var(--card);border:2px solid #3a2d5c;border-radius:14px;padding:12px}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+input{width:100%;font:inherit;padding:9px;border-radius:8px;border:2px solid #3a2d5c;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px;cursor:pointer;color:#1a0f00;background:var(--acc)}
+button.q{background:var(--bg);color:var(--ink);border:2px solid #3a2d5c;padding:6px;font-size:13px}
+#go{width:100%;font:900 22px Impact,'Arial Black',sans-serif;padding:14px;letter-spacing:1px}
+#go.cash{background:var(--win);color:#04200f}#go:disabled{opacity:.55}
+.bets{text-align:center;font-weight:800;font-size:14px;margin:8px 0 0;color:var(--mut)}.bets b{color:var(--ink)}.bets b#co{color:var(--win)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;font-size:14px}
+.stats div{background:var(--bg);border-radius:8px;padding:8px}.stats small{display:block;color:var(--mut);font-size:12px}
+.msg{min-height:22px;text-align:center;font-weight:800;margin:8px 0 0}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+select{width:100%;font:inherit;padding:9px;border-radius:8px;border:2px solid #3a2d5c;background:var(--bg);color:var(--ink)}summary{cursor:pointer}
+</style></head><body>
+<div class="wrap">
+<div class="top"><h1>🐉 DRAGON FLY</h1><div class="bal">Balance: <span id="bal">1000.00</span></div></div>
+<div class="stage"><canvas id="cv" width="560" height="320"></canvas><div class="mult" id="mv">1.00x</div>
+<div class="hud"><span>👥 Bets: <b id="hb">0</b></span><span>💰 Cashed out: <b id="hc">0.00</b></span></div></div>
+<div class="bets">👥 Bets: <b id="nb">0</b> &nbsp;·&nbsp; 💰 Cashed out: <b id="co">0.00</b> <small style="font-weight:500">(you: <span id="cy">0.00</span> · other players simulated)</small></div>
+<div class="hist" id="hist"></div>
+<div class="panel">
+<div class="row"><div><label for="bet">Bet</label><input id="bet" type="number" min="1" step="1" value="10"></div>
+<div><label for="auto">Auto cash-out (x)</label><input id="auto" type="number" min="1.01" step="0.01" placeholder="off"></div></div>
+<div class="row"><button class="q" data-m="0.5">½</button><button class="q" data-m="2">2×</button><button class="q" data-m="max">Max</button></div>
+<button id="go">PLACE BET</button><div class="msg" id="msg"></div>
+<div class="stats"><div><small>Bets played</small><span id="sR">0</span></div><div><small>Wagered</small><span id="sW">0.00</span></div>
+<div><small>Paid out</small><span id="sP">0.00</span></div><div><small>Your session RTP</small><span id="sG">–</span></div></div></div>
+<details class="panel" style="margin-top:10px"><summary><b>⚙ Operator settings</b></summary>
+<div class="note" style="margin:6px 0 8px">Pick the currency players see. Operators can also link straight to one by adding it to the page link, e.g. #SZL, #USD or #ZAR. Default balance and minimum bet are scaled with indicative exchange rates; change them below if you like.</div>
+<div class="row"><div><label for="cur">Currency</label><select id="cur"></select></div></div>
+<div class="row"><div><label for="sb">Starting balance</label><input id="sb" type="number" min="0" step="any"></div><div><label for="mb">Minimum bet</label><input id="mb" type="number" min="0" step="any"></div></div>
+<button class="q" id="ap" style="width:100%">Apply and reset balance</button><div class="msg" id="cm"></div></details>
+<div class="panel" style="margin-top:10px"><b>RTP simulator</b>
+<div class="note" style="margin:4px 0 8px">Plays 1,000,000 rounds with random cash-out targets using the game’s own crash formula. Target RTP is 99% (house edge 1%); a single run can drift by about ±0.3%.</div>
+<button class="q" id="sim" style="width:100%">Run simulation</button><div class="msg" id="simOut"></div></div>
+<p class="note">Rounds run non-stop: place your bet during the countdown, then cash out before the gunmen hit the dragon. Demo credits only, not real money. Crash point = 0.99 ÷ (1 − r), r uniform in [0,1), floored to 0.01 and never below 1.00. About 1% of rounds are shot down at 1.00x, and P(reach x) = 0.99/x for any x of 1.01 or more, so the operator keeps 1% of every stake in the long run (RTP 99%). Cash-out opens at 1.01x. Amounts show in the operator’s chosen currency; the default balance and stakes use indicative exchange rates and can be changed in Operator settings.</p>
+</div>
+<script>
+(function(){
+var EDGE=.01,RATE=.1,W=560,GY=300,$=function(i){return document.getElementById(i)};
+var cv=$('cv'),cx=cv.getContext('2d');
+function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+function crashPoint(){var c=Math.floor((1-EDGE)/(1-rnd())*100)/100;return Math.max(1,Math.min(c,10000))}
+var st='wait',waitEnd=performance.now()+5000,bal=1000,bet=0,cashed=false,cashAmt=0,cur=1,crash=1,t0=0,crashAt=0,hist=[],stat={r:0,w:0,p:0},oth=[],othT=10+Math.floor(Math.random()*40),scroll=0,lastT=performance.now(),bullets=[],parts=[],hit=null,shooters=[],flash={},cs=null,landed=false,stars=[];
+for(var i=0;i<45;i++)stars.push([Math.random()*W,Math.random()*170,1+Math.random()*1.4]);
+function fmt(n){return n.toFixed(2)}
+var RT={USD:1,EUR:.92,GBP:.79,JPY:150,CNY:7.2,CHF:.88,CAD:1.36,AUD:1.5,NZD:1.65,HKD:7.8,SGD:1.34,KRW:1350,INR:84,IDR:16000,MYR:4.5,THB:35,PHP:57,VND:25000,PKR:280,BDT:120,LKR:300,NPR:135,MMK:2100,KHR:4100,LAK:21000,MNT:3400,KZT:480,UZS:12700,KGS:86,TJS:10.6,AZN:1.7,GEL:2.7,AMD:390,TRY:34,ILS:3.7,AED:3.67,SAR:3.75,QAR:3.64,KWD:.31,BHD:.38,OMR:.38,JOD:.71,IQD:1310,IRR:420000,LBP:89500,SYP:13000,YER:250,EGP:49,MAD:10,DZD:134,TND:3.1,LYD:4.8,SDG:600,ETB:120,KES:129,UGX:3700,TZS:2700,RWF:1350,BIF:2900,SZL:18,ZAR:18,LSL:18,BWP:13.6,NAD:18,MZN:64,ZMW:27,MWK:1750,AOA:900,NGN:1600,GHS:15,XOF:610,XAF:610,CDF:2800,MGA:4500,MUR:46,SCR:14,RUB:92,UAH:41,PLN:4,CZK:23,HUF:360,RON:4.6,BGN:1.8,RSD:108,ISK:138,NOK:11,SEK:10.7,DKK:6.9,MXN:19,BRL:5.5,ARS:1000,CLP:950,COP:4100,PEN:3.75,UYU:40,BOB:6.9,PYG:7800,VES:40,DOP:60,JMD:157,TTD:6.8,GTQ:7.7,CRC:510,HNL:25,NIO:37,CUP:24,HTG:131,BSD:1,BBD:2,FJD:2.25,PGK:3.9,WST:2.8,TOP:2.4,VUV:119,SBD:8.4,AFN:70,BTN:84,MVR:15.4,BND:1.34,MOP:8,TWD:32,SOS:570,DJF:178,ERN:15,GMD:70,GNF:8600,SLE:22.7,LRD:190,CVE:102,MRU:40,STN:22.4,KMF:460,SSP:1500,ALL:93,BAM:1.8,MKD:57,MDL:18,BYN:3.3};
+var CODE='USD',MINB=1,D=2,P=100,fm=null;
+function nice(x){var e=Math.pow(10,Math.floor(Math.log10(x))),m=x/e,n=m<1.5?1:m<3.5?2:m<7.5?5:10;return Number((n*e).toPrecision(6))}
+function money(n){return fm?fm.format(n):CODE+' '+n.toFixed(D)}
+function setCur(code,sb,mb){var r=RT[code]||1;CODE=code;try{fm=new Intl.NumberFormat('en',{style:'currency',currency:code,currencyDisplay:'code'});D=fm.resolvedOptions().maximumFractionDigits}catch(e){fm=null;D=2}
+P=Math.pow(10,D);MINB=Math.max(mb>0?mb:nice(r),1/P);bal=sb>=0?sb:nice(1000*r);stat={r:0,w:0,p:0};
+$('bet').value=Number((MINB*10).toPrecision(6));$('bet').min=MINB;$('bet').step=MINB;document.querySelector('label[for=bet]').textContent='Bet ('+code+')';$('cur').value=code;$('sb').value=bal;$('mb').value=MINB;
+try{localStorage.setItem('df_cur',code)}catch(e){}ui();btn()}
+function msg(s,c){var m=$('msg');m.textContent=s;m.style.color=c||''}
+function ui(){$('bal').textContent=money(bal);$('sR').textContent=stat.r;$('sW').textContent=money(stat.w);$('sP').textContent=money(stat.p);$('sG').textContent=stat.w?(stat.p/stat.w*100).toFixed(1)+'%':'–'}
+function btn(){var g=$('go');g.className='';g.disabled=false;
+if(st==='wait')g.textContent=bet?'CANCEL BET ('+money(bet)+')':'PLACE BET';
+else if(st==='fly'&&bet&&!cashed&&cur>=1.01){g.className='cash';g.textContent='CASH OUT '+money(Math.floor(bet*cur*P)/P)}
+else{g.disabled=true;g.textContent=bet?(cashed?'CASHED OUT ✔':'Good luck…'):'Betting closed'}}
+function cash(m){cashed=true;var w=Math.floor(bet*m*P)/P;cashAmt=w;bal+=w;stat.p+=w;msg('Cashed out at '+fmt(m)+'x → +'+money(w-bet),'var(--win)');ui();btn()}
+$('go').onclick=function(){
+if(st==='wait'&&bet){bal+=bet;bet=0;msg('Bet cancelled');ui();btn()}
+else if(st==='wait'){var v=Math.floor(parseFloat($('bet').value)*P)/P;if(!(v>=MINB)||v>bal){msg(v>bal?'Not enough balance':'Minimum bet is '+money(MINB),'var(--lose)');return}
+bal-=v;bet=v;cashed=false;msg('Bet placed: '+money(v)+'. Take-off coming up!');ui();btn()}
+else if(st==='fly'&&bet&&!cashed&&cur>=1.01)cash(cur)};
+document.querySelectorAll('.q[data-m]').forEach(function(b){b.onclick=function(){var m=b.dataset.m,v=parseFloat($('bet').value)||10;$('bet').value=m==='max'?Math.floor(bal*P)/P:Math.max(MINB,Number((Math.floor(v*parseFloat(m)/MINB)*MINB).toPrecision(8)))}});
+function mkOth(){oth=[];for(var i=0;i<othT;i++)oth.push({s:MINB*(5+Math.floor(rnd()*20)*10),tg:Math.floor((1.05+(-Math.log(1-rnd()))*2)*100)/100})}
+function pos(c){var p=Math.min(1,Math.log(c)/Math.log(12));return{x:70+210*p,y:215-115*(1-(1-p)*(1-p)),p:p,a:-Math.atan(1.1*(1-p))}}
+function startRound(now){crash=crashPoint();cur=1;st='fly';t0=now;landed=false;if(bet){stat.w+=bet;stat.r++}mkOth();ui();btn()}
+function endRound(now){st='crash';crashAt=now;cur=crash;hit=pos(crash);var b=null,bd=1e9;shooters.forEach(function(s){var d=Math.abs(s.x-hit.x)+Math.abs(s.y-hit.y)*.5;if(d<bd){bd=d;b=s}});cs=b?{wx:b.x+scroll,y:b.y-14}:{wx:hit.x+scroll+80,y:230};
+hist.unshift(crash);hist=hist.slice(0,20);$('hist').innerHTML=hist.map(function(h){return '<span class="chip '+(h>=2?'hi':'lo')+'">'+fmt(h)+'x</span>'}).join('');
+if(bet&&!cashed)msg('Shot down at '+fmt(crash)+'x! Lost '+money(bet),'var(--lose)');ui();btn();
+setTimeout(function(){st='wait';othT=10+Math.floor(Math.random()*40);waitEnd=performance.now()+5000;cur=1;bet=0;cashed=false;cashAmt=0;parts=[];bullets=[];hit=null;msg('');ui();btn()},4300)}
+function Hh(i){var s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+function ellipse(x,y,rx,ry,col){cx.fillStyle=col;cx.beginPath();cx.ellipse(x,y,rx,ry,0,0,6.3);cx.fill()}
+function wing(f,col){var s=Math.sin(f);cx.fillStyle=col;cx.strokeStyle='#000';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(-2,-6);cx.lineTo(-24,-36-s*18);cx.lineTo(-16,-26-s*12);cx.lineTo(-8,-38-s*18);cx.lineTo(2,-26-s*10);cx.lineTo(8,-8);cx.closePath();cx.fill();cx.stroke()}
+function dragon(x,y,a,f,dead,fire){cx.save();cx.translate(x,y);cx.rotate(a);cx.scale(1.25,1.25);
+cx.strokeStyle='#000';cx.lineWidth=10;cx.lineCap='round';cx.beginPath();cx.moveTo(-14,2);cx.quadraticCurveTo(-34,10+Math.sin(f)*6,-52,-4+Math.sin(f+1)*8);cx.stroke();
+cx.strokeStyle='#1e7a3a';cx.lineWidth=6;cx.stroke();
+wing(f+.6,'#a23b8f');
+cx.lineWidth=2.5;cx.strokeStyle='#000';ellipse(0,0,20,11,'#2fa84f');cx.stroke();ellipse(2,5,14,5,'#f0d77a');
+cx.fillStyle='#2fa84f';cx.beginPath();cx.ellipse(21,-4,11,8,0,0,6.3);cx.fill();cx.stroke();
+cx.fillStyle='#2fa84f';cx.beginPath();cx.moveTo(26,-8);cx.lineTo(40,-2);cx.lineTo(28,4);cx.closePath();cx.fill();cx.stroke();
+cx.fillStyle='#f0d77a';cx.beginPath();cx.moveTo(14,-11);cx.lineTo(10,-20);cx.lineTo(19,-12);cx.fill();cx.stroke();
+if(dead){cx.strokeStyle='#000';cx.lineWidth=2;cx.beginPath();cx.moveTo(18,-9);cx.lineTo(24,-3);cx.moveTo(24,-9);cx.lineTo(18,-3);cx.stroke()}
+else{ellipse(21,-7,4,4,'#fff');ellipse(22,-7,2,2,'#c00')}
+if(fire){var fl=1+Math.sin(f*3)*.2;var g=cx.createLinearGradient(40,0,40+46*fl,0);g.addColorStop(0,'#fff3a0');g.addColorStop(.5,'#ff9f1c');g.addColorStop(1,'rgba(255,60,0,0)');cx.fillStyle=g;cx.beginPath();cx.moveTo(40,-4);cx.lineTo(40+46*fl,-14);cx.lineTo(40+34*fl,-2);cx.lineTo(40+46*fl,8);cx.lineTo(40,0);cx.fill()}
+wing(f,'#c553ae');cx.restore()}
+function wing2(f,back){var s=Math.sin(f),t=[[-36,-52-s*20],[-8,-64-s*24],[24,-50-s*18]],G='#e6c15a';
+cx.fillStyle=back?'#1b4496':'#2f6fd6';cx.strokeStyle=G;cx.lineWidth=2.5;cx.lineJoin='round';cx.beginPath();cx.moveTo(-2,-8);cx.lineTo(t[0][0],t[0][1]);
+cx.quadraticCurveTo((t[0][0]+t[1][0])/2,(t[0][1]+t[1][1])/2+16,t[1][0],t[1][1]);cx.quadraticCurveTo((t[1][0]+t[2][0])/2,(t[1][1]+t[2][1])/2+16,t[2][0],t[2][1]);cx.quadraticCurveTo(t[2][0]-6,-26-s*6,10,-8);cx.closePath();cx.fill();cx.stroke();
+cx.lineWidth=1.5;cx.beginPath();t.forEach(function(p){cx.moveTo(-2,-8);cx.lineTo(p[0],p[1])});cx.stroke();
+cx.fillStyle='#fff3b0';t.forEach(function(p){cx.beginPath();cx.arc(p[0],p[1],2,0,6.3);cx.fill()})}
+function dragon(x,y,a,f,dead,fire){cx.save();cx.translate(x,y);cx.rotate(a);
+var G='#e6c15a',B='#2a62c8',BD='#14306b',CR='#ecd48f',i,tw=Math.sin(f+1)*7,ty=-4+tw*1.3;
+var ag=cx.createRadialGradient(0,-8,6,0,-8,72);ag.addColorStop(0,'rgba(90,170,255,.3)');ag.addColorStop(1,'rgba(90,170,255,0)');cx.fillStyle=ag;cx.fillRect(-90,-100,180,170);
+cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle=BD;cx.lineWidth=13;cx.beginPath();cx.moveTo(-14,3);cx.quadraticCurveTo(-40,12+tw,-66,ty);cx.stroke();cx.strokeStyle=B;cx.lineWidth=9;cx.stroke();cx.strokeStyle=G;cx.lineWidth=1.5;cx.stroke();
+cx.fillStyle=G;cx.strokeStyle=BD;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(-62,ty-5);cx.lineTo(-80,ty-10);cx.lineTo(-73,ty);cx.lineTo(-80,ty+9);cx.lineTo(-62,ty+5);cx.closePath();cx.fill();cx.stroke();
+wing2(f+.7,1);
+cx.strokeStyle=BD;cx.lineWidth=1.5;cx.fillStyle=G;for(i=0;i<5;i++){var sx=-14+i*6;cx.beginPath();cx.moveTo(sx-3,-10);cx.lineTo(sx-1,-19-(i%2)*2);cx.lineTo(sx+3,-10);cx.closePath();cx.fill();cx.stroke()}
+cx.strokeStyle=BD;cx.lineWidth=2;cx.strokeStyle='#8a6a20';cx.lineWidth=5;cx.beginPath();cx.moveTo(-8,9);cx.lineTo(-13,19);cx.lineTo(-4,21);cx.stroke();cx.strokeStyle=BD;cx.lineWidth=7;cx.beginPath();cx.moveTo(-8,8);cx.lineTo(-13,17);cx.lineTo(-5,19);cx.stroke();cx.strokeStyle=B;cx.lineWidth=4;cx.stroke();
+cx.strokeStyle=BD;cx.lineWidth=2;cx.fillStyle=B;cx.beginPath();cx.ellipse(0,0,25,12,0,0,6.3);cx.fill();cx.stroke();
+cx.fillStyle=CR;cx.beginPath();cx.ellipse(2,5,19,6,0,0,Math.PI);cx.fill();cx.strokeStyle='#b8944a';cx.lineWidth=1.2;for(i=-3;i<=3;i++){cx.beginPath();cx.arc(2+i*5,3,3.5,0.2,2.9);cx.stroke()}
+cx.strokeStyle=G;cx.lineWidth=1.3;cx.beginPath();cx.arc(-9,-2,6,3.5,5.7);cx.moveTo(-1,-6);cx.arc(-1,-3,4,4,6);cx.stroke();
+cx.strokeStyle=BD;cx.lineWidth=15;cx.beginPath();cx.moveTo(14,-2);cx.quadraticCurveTo(30,-4,36,-18);cx.stroke();cx.strokeStyle=B;cx.lineWidth=11;cx.stroke();cx.strokeStyle=CR;cx.lineWidth=4;cx.beginPath();cx.moveTo(16,3);cx.quadraticCurveTo(33,2,41,-12);cx.stroke();
+cx.strokeStyle=BD;cx.lineWidth=7;cx.beginPath();cx.moveTo(8,8);cx.lineTo(17,15);cx.lineTo(25,11);cx.stroke();cx.strokeStyle=B;cx.lineWidth=4;cx.stroke();cx.strokeStyle=G;cx.lineWidth=2;cx.beginPath();cx.moveTo(25,11);cx.lineTo(29,13);cx.moveTo(25,11);cx.lineTo(28,8);cx.stroke();
+cx.save();cx.translate(42,-20);cx.rotate(.15);
+cx.strokeStyle='#7a5d18';cx.lineWidth=6;cx.beginPath();cx.moveTo(-2,-7);cx.quadraticCurveTo(-14,-24,-36,-22);cx.moveTo(3,-8);cx.quadraticCurveTo(-4,-28,-24,-36);cx.stroke();cx.strokeStyle=G;cx.lineWidth=3.5;cx.stroke();
+cx.fillStyle='#8cc4ff';cx.strokeStyle=G;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(-6,-3);cx.lineTo(-28,-4);cx.lineTo(-24,2);cx.lineTo(-12,5);cx.closePath();cx.fill();cx.stroke();
+cx.fillStyle=B;cx.strokeStyle=BD;cx.lineWidth=2;cx.beginPath();cx.ellipse(0,0,13,8.5,0,0,6.3);cx.fill();cx.stroke();
+cx.beginPath();cx.moveTo(8,-6);cx.quadraticCurveTo(25,-5,27,2);cx.quadraticCurveTo(21,8,6,6);cx.closePath();cx.fill();cx.stroke();
+cx.strokeStyle='#0b1c40';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(6,3);cx.lineTo(24,3);cx.stroke();cx.fillStyle='#0b1c40';cx.beginPath();cx.arc(22,-1,1.2,0,6.3);cx.fill();
+cx.fillStyle=G;for(i=0;i<4;i++){cx.beginPath();cx.moveTo(-8+i*5,-7);cx.lineTo(-6+i*5,-14);cx.lineTo(-3+i*5,-7);cx.fill()}
+if(dead){cx.strokeStyle='#000';cx.lineWidth=2;cx.beginPath();cx.moveTo(-1,-6);cx.lineTo(6,0);cx.moveTo(6,-6);cx.lineTo(-1,0);cx.stroke()}
+else{cx.fillStyle='#ffe066';cx.strokeStyle='#5a4300';cx.lineWidth=1;cx.beginPath();cx.ellipse(3,-3,4.4,3.2,-.2,0,6.3);cx.fill();cx.stroke();cx.fillStyle='#000';cx.beginPath();cx.ellipse(3.6,-3,1.1,2.8,0,0,6.3);cx.fill()}
+cx.strokeStyle=G;cx.lineWidth=2;cx.beginPath();cx.moveTo(-2,-8);cx.lineTo(9,-5);cx.stroke();cx.restore();
+var gg=cx.createRadialGradient(13,2,1,13,2,14);gg.addColorStop(0,'rgba(120,220,255,.9)');gg.addColorStop(1,'rgba(120,220,255,0)');cx.fillStyle=gg;cx.fillRect(-4,-14,34,34);
+cx.fillStyle='#5fd0ff';cx.strokeStyle='#fff';cx.lineWidth=1;cx.beginPath();cx.moveTo(13,-3);cx.lineTo(17,2);cx.lineTo(13,8);cx.lineTo(9,2);cx.closePath();cx.fill();cx.stroke();
+if(fire){var fl=1+Math.sin(f*3)*.2,fg=cx.createLinearGradient(0,0,48*fl,0);fg.addColorStop(0,'#fff3a0');fg.addColorStop(.5,'#ff9f1c');fg.addColorStop(1,'rgba(255,60,0,0)');cx.save();cx.translate(68,-17);cx.rotate(.15);cx.fillStyle=fg;cx.beginPath();cx.moveTo(0,-3);cx.lineTo(48*fl,-14);cx.lineTo(34*fl,-1);cx.lineTo(48*fl,9);cx.lineTo(0,1);cx.fill();cx.restore()}
+wing2(f,0);cx.restore()}
+function person(px,py,a,fl,now){cx.strokeStyle='#000';cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.moveTo(px,py-9);cx.lineTo(px-3,py);cx.moveTo(px,py-9);cx.lineTo(px+3,py);cx.stroke();
+cx.fillStyle='#d94f4f';cx.fillRect(px-3,py-17,6,9);ellipse(px,py-21,4,4,'#f2b27a');
+var gx=px+Math.cos(a)*16,gy=py-14+Math.sin(a)*16;cx.strokeStyle='#222';cx.lineWidth=3;cx.beginPath();cx.moveTo(px,py-14);cx.lineTo(gx,gy);cx.stroke();
+if(fl&&now-fl<90){ellipse(gx+Math.cos(a)*5,gy+Math.sin(a)*5,6,6,'#ffd166')}}
+function scene(now,dt){
+var tm=now/1000,i,k,g=cx.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#0b0620');g.addColorStop(.7,'#3a1d5c');g.addColorStop(1,'#a8456b');cx.fillStyle=g;cx.fillRect(0,0,W,GY+20);
+cx.fillStyle='#fff';stars.forEach(function(s){cx.globalAlpha=.5+.5*Math.sin(tm*2+s[0]);cx.fillRect(s[0],s[1],s[2],s[2])});cx.globalAlpha=1;
+ellipse(470,58,22,22,'#fff6c8');ellipse(478,52,19,19,'#0b0620');
+var fs=scroll*.35;for(k=Math.floor(fs/48)-1;k<Math.floor(fs/48)+14;k++){var fx=k*48-fs,fh=90+Hh(k+40)*90;cx.fillStyle='#1a1038';cx.fillRect(fx,GY-fh,40,fh)}
+var dp=st==='wait'?{x:70,y:215,a:-.12}:(st==='crash'&&hit?hit:pos(cur));var dx=dp.x,dy=dp.y+(st==='fly'||st==='wait'?Math.sin(tm*3)*4:0),da=dp.a;
+var sh=[];
+for(k=Math.floor(scroll/64)-1;k<Math.floor(scroll/64)+11;k++){var sx=k*64-scroll,bw=50+Hh(k)*10,bh=60+Hh(k+7)*75,tp=GY-bh;
+cx.fillStyle='#241a45';cx.strokeStyle='#000';cx.lineWidth=2;cx.fillRect(sx,tp,bw,bh);cx.strokeRect(sx,tp,bw,bh);
+for(var r=0;r<Math.floor(bh/16);r++)for(var c=0;c<4;c++){if(Hh(k*13+r*3+c)>.55){cx.fillStyle='#ffd166';cx.fillRect(sx+7+c*11,tp+8+r*16,6,8)}}
+if(Hh(k+3)>.45)sh.push({x:sx+bw/2,y:tp,k:k})}
+shooters=sh;
+var fr=st==='fly'&&cur>=1.1;
+sh.forEach(function(s){var a=Math.atan2(dy-(s.y-14),dx-s.x);if(st==='wait')a=-1.2;person(s.x,s.y,a,flash[s.k],now);
+if(fr&&Math.abs(s.x-dx)<380&&rnd()<dt*(.5+Math.min(cur,10)*.15)){flash[s.k]=now;var ma=a+(rnd()-.5)*.55;bullets.push({x:s.x+Math.cos(ma)*16,y:s.y-14+Math.sin(ma)*16,vx:Math.cos(ma)*420,vy:Math.sin(ma)*420,l:.9})}});
+bullets=bullets.filter(function(b){return b.l>0});
+bullets.forEach(function(b){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;cx.strokeStyle='#ffe28a';cx.lineWidth=2;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x-b.vx*.03,b.y-b.vy*.03);cx.stroke()});
+cx.fillStyle='#1b1230';cx.fillRect(0,GY,W,20);
+var u=(now-crashAt)/1000,showTrail=st==='fly'||(st==='crash'&&u<.9);
+if(showTrail){var cc=st==='crash'?crash:cur,al=st==='crash'?Math.max(0,1-Math.max(0,u-.2)/.7):1,pts=[];for(i=0;i<=40;i++)pts.push(pos(Math.exp(Math.log(cc)*i/40)));
+cx.globalAlpha=al;var tg=cx.createLinearGradient(0,80,0,GY);tg.addColorStop(0,'rgba(255,93,115,.45)');tg.addColorStop(1,'rgba(255,93,115,0)');cx.fillStyle=tg;cx.beginPath();cx.moveTo(pts[0].x,GY);pts.forEach(function(p){cx.lineTo(p.x,p.y)});cx.lineTo(pts[40].x,GY);cx.closePath();cx.fill();
+cx.strokeStyle='#ff5d73';cx.lineWidth=4;cx.beginPath();pts.forEach(function(p,j){j?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y)});cx.stroke();cx.globalAlpha=1}
+var fl=tm*(st==='fly'?14:8);
+if(st==='wait'||st==='fly')dragon(dx,dy,da,fl,false,st==='fly'&&Math.sin(tm*2.3)>.65);
+if(st==='crash'&&hit){
+if(u<.18){var q=u/.18,sx2=cs.wx-scroll;dragon(hit.x,hit.y,hit.a,fl,false,false);cx.strokeStyle='#ffe28a';cx.lineWidth=3;cx.beginPath();cx.moveTo(sx2+(hit.x-sx2)*Math.max(0,q-.3),cs.y+(hit.y-cs.y)*Math.max(0,q-.3));cx.lineTo(sx2+(hit.x-sx2)*q,cs.y+(hit.y-cs.y)*q);cx.stroke()}
+else{var w=u-.18,fx=hit.x+50*w,fy=hit.y-40*w+560*w*w;
+if(!landed&&fy<GY-14){dragon(fx,fy,hit.a+w*7,2,true,false);if(rnd()<.8)parts.push({x:fx-10,y:fy,vx:-20+rnd()*20,vy:-10,l:1,r:5,c:'80,80,80'})}
+else{if(!landed){landed=true;for(i=0;i<22;i++)parts.push({x:fx,y:GY-8,vx:(rnd()-.5)*200,vy:-rnd()*160,l:1,r:6,c:i%2?'255,160,40':'120,110,100'})}dragon(fx,GY-12,1.2,2,true,false)}
+if(w<.45){var sz=24+w*30;cx.save();cx.translate(hit.x,hit.y-10);cx.fillStyle='#ffd166';cx.strokeStyle='#000';cx.lineWidth=3;cx.beginPath();for(i=0;i<16;i++){var rr=i%2?sz*.6:sz*1.3,t2=i*Math.PI/8;cx.lineTo(Math.cos(t2)*rr,Math.sin(t2)*rr)}cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#e53935';cx.font='900 '+Math.round(sz*.8)+'px Impact,Arial Black,sans-serif';cx.textAlign='center';cx.fillText('HIT!',0,sz*.28);cx.restore()}
+if(u>.5){cx.font='900 30px Impact,Arial Black,sans-serif';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#000';cx.strokeText('SHOT DOWN!',W/2,120);cx.fillStyle='#ff5d73';cx.fillText('SHOT DOWN!',W/2,120)}}}
+parts=parts.filter(function(p){return p.l>0});
+parts.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.c[0]==='8'?-10:260)*dt;p.l-=dt*.9;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle='rgb('+p.c+')';cx.beginPath();cx.arc(p.x,p.y,p.r+(1-p.l)*8,0,6.3);cx.fill();cx.globalAlpha=1})}
+function frame(now){var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+scroll+=dt*(st==='fly'?40+Math.min(cur,30)*10:st==='crash'?Math.max(0,40*(1-(now-crashAt)/1200)):25);
+if(st==='wait'&&now>=waitEnd)startRound(now);
+if(st==='fly'){var t=(now-t0)/1000,e=Math.exp(RATE*t),a=parseFloat($('auto').value);cur=Math.min(Math.max(1,Math.floor(e*100)/100),crash);
+if(bet&&!cashed&&a>=1.01&&a<=crash&&cur>=a)cash(a);
+if(e>=crash)endRound(now);else if(bet&&!cashed)btn()}
+scene(now,dt);
+var pw=st==='wait'?Math.min(1,Math.max(0,1-(waitEnd-now)/5000)):1,nbv=Math.floor(othT*Math.pow(pw,.6))+(bet?1:0);$('nb').textContent=nbv;$('hb').textContent=nbv;
+var co=0;if(st==='fly'||st==='crash')oth.forEach(function(o){if(o.tg<=cur&&o.tg<=crash)co+=o.s*o.tg});if(cashed)co+=cashAmt;$('co').textContent=money(co);$('hc').textContent=money(co);$('cy').textContent=money(cashed?cashAmt:0);
+var mv=$('mv');mv.textContent=st==='wait'?'BET NOW! '+Math.max(1,Math.ceil((waitEnd-now)/1000)):fmt(cur)+'x';mv.className='mult'+(st==='crash'?' crash':st==='wait'?' wait':'');
+requestAnimationFrame(frame)}
+$('sim').onclick=function(){var N=1000000,w=0,p=0;for(var i=0;i<N;i++){var c=crashPoint(),tg=1.01+Math.floor(rnd()*1500)/100;w+=1;if(c>=tg)p+=tg}
+var r=p/w*100;$('simOut').textContent=N.toLocaleString()+' rounds → RTP '+r.toFixed(2)+'% (house edge '+(100-r).toFixed(2)+'%)'};
+var sel=$('cur'),list;try{list=Intl.supportedValuesOf('currency').slice()}catch(e){list=[]}
+Object.keys(RT).forEach(function(c){if(list.indexOf(c)<0)list.push(c)});list.sort();
+var dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'currency'})}catch(e){}
+list.forEach(function(c){var o=document.createElement('option'),n='';o.value=c;try{n=dn.of(c)}catch(e){}o.textContent=c+(n&&n!==c?' – '+n:'');sel.appendChild(o)});
+sel.onchange=function(){var r=RT[sel.value]||1;$('sb').value=nice(1000*r);$('mb').value=nice(r)};
+$('ap').onclick=function(){if(!(st==='wait'&&!bet)){$('cm').textContent='Change the currency between rounds, with no bet placed.';return}setCur(sel.value,parseFloat($('sb').value),parseFloat($('mb').value));$('cm').textContent='Currency set to '+sel.value};
+function fromHash(){var c=(location.hash||'').slice(1).toUpperCase();return list.indexOf(c)>=0?c:null}
+addEventListener('hashchange',function(){var c=fromHash();if(c&&st==='wait'&&!bet)setCur(c)});
+var c0=fromHash();if(!c0){try{c0=localStorage.getItem('df_cur')}catch(e){}}if(list.indexOf(c0)<0)c0='USD';
+setCur(c0);requestAnimationFrame(frame);
+})();
+<\/script></body></html>
+</script>
+
+<script>
+(function(){
+var T={monkey:'Monkey Jump',swords:'Swords Master',dragon:'Dragon Fly'},F={monkey:'monkey-jump.html',swords:'swords-master.html',dragon:'dragon-fly.html'},ov=document.getElementById('ov'),fr=document.getElementById('fr');
+function show(id){if(!T[id]){hide();return}var e=document.getElementById('src-'+id);if(e)fr.srcdoc=e.textContent.replace(/<\\\/script/g,'</script');else fr.src='games/'+F[id];document.getElementById('ttl').textContent=T[id];ov.className='on';document.body.style.overflow='hidden'}
+function hide(){ov.className='';fr.removeAttribute('srcdoc');fr.src='about:blank';document.body.style.overflow=''}
+document.querySelectorAll('.card').forEach(function(c){c.onclick=function(){location.hash=c.dataset.g}});
+document.getElementById('bk').onclick=function(){location.hash='';hide()};
+addEventListener('hashchange',function(){show(location.hash.slice(1))});
+if(location.hash.length>1)show(location.hash.slice(1));
+})();
+</script></body></html>
